@@ -171,6 +171,12 @@ footer strong{color:var(--ink)}
 input,select,textarea{transition:border-color 180ms ease}
 input:hover,select:hover,textarea:hover{border-color:var(--primary)}
 
+/* Each fan group contains a transparent circle centred on its hub, the
+   same radius as the ring around it. Three blades alone have a bounding
+   box whose centre sits left of the hub, so fill-box/center would orbit
+   the hub and push blades outside the ring; the circle makes the group's
+   bounding box square around the hub, so center is the hub exactly.
+   Do not remove those circles. */
 .fan{transform-box:fill-box;transform-origin:center;animation:fan-spin 7s linear infinite}
 .fan-slow{animation-duration:11s}
 @keyframes fan-spin{to{transform:rotate(360deg)}}
