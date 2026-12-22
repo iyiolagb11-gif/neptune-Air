@@ -162,9 +162,7 @@ footer strong{color:var(--ink)}
 .js [data-reveal].in{opacity:1;transform:none}
 
 .button{gap:.55rem}
-.btn-arrow{display:inline-block;transition:transform 200ms ease}
 .button:hover{transform:translateY(-2px)}
-.button:hover .btn-arrow,.button:focus-visible .btn-arrow{transform:translateX(4px)}
 .text-link,.contact-panel a,.quote-copy a{transition:color 180ms ease}
 .service-list>div{transition:transform 240ms ease}
 .service-list>div:hover{transform:translateY(-4px)}
@@ -185,7 +183,67 @@ input:hover,select:hover,textarea:hover{border-color:var(--primary)}
 }
 @media (prefers-reduced-motion:reduce){
   .js [data-reveal]{opacity:1;transform:none;transition:none}
-  .button,.btn-arrow,.service-list>div,.mobile-call,input,select,textarea{transition:none}
-  .button:hover,.service-list>div:hover,.button:hover .btn-arrow{transform:none}
+  .fan,.airflow path{animation:none}
+}
+
+/* Eight-section rhythm and corrected motion.
+   One easing curve everywhere, longer and softer than before, so reveals
+   settle instead of snapping. Movement stays under 16px. */
+:root{--ease:cubic-bezier(.22,.61,.21,1)}
+.site-header{position:sticky;top:0;z-index:30;background:var(--paper);transition:padding 280ms var(--ease),box-shadow 280ms var(--ease)}
+.site-header.scrolled{padding-top:.55rem;padding-bottom:.55rem;box-shadow:0 1px 0 var(--highlight)}
+section{scroll-margin-top:5.5rem}
+.how,.prepare{padding:clamp(2.5rem,6vw,4.5rem) 0}
+.steps{list-style:none;margin:2.2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.6rem,4vw,3.5rem);counter-reset:step}
+.steps li{display:grid;gap:.45rem;align-content:start}
+.steps li::before{counter-increment:step;content:counter(step);font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;font-size:2.6rem;line-height:1;color:var(--primary)}
+.steps strong{font-size:1.12rem}
+.steps span{color:var(--muted)}
+.fine-print{color:var(--muted);font-size:.95rem;margin-top:1.8rem}
+.season{background:var(--panel);color:#fff;border-radius:var(--radius-l);padding:clamp(2.6rem,7vw,5rem);margin:clamp(1rem,3vw,2rem) 0}
+.season h2{font-size:clamp(2rem,5vw,3.4rem);max-width:16ch}
+.season p{color:var(--panel-soft);font-size:1.18rem;max-width:52ch}
+.button-light{background:#fff;color:var(--panel);margin-top:1.2rem}
+.button-light:hover{background:var(--highlight);color:var(--panel)}
+.prepare{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(2rem,6vw,5rem);align-items:start}
+.prepare p{color:var(--muted)}
+.check-list{list-style:none;margin:0;padding:0;display:grid;gap:1.4rem}
+.check-list li{color:var(--muted);max-width:52ch}
+.check-list strong{color:var(--ink)}
+.closing{padding:clamp(3rem,7vw,5.5rem) 0;text-align:left}
+.closing h2{font-size:clamp(2rem,5vw,3.2rem);max-width:18ch}
+.closing p{color:var(--muted);font-size:1.15rem}
+.closing-actions{margin-top:1.6rem}
+
+/* Reveal variants: direction matches where the content sits. */
+.js [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity 560ms var(--ease) var(--d,0ms),transform 560ms var(--ease) var(--d,0ms);will-change:opacity,transform}
+.js [data-reveal="left"]{transform:translateX(-16px)}
+.js [data-reveal="right"]{transform:translateX(16px)}
+.js [data-reveal="scale"]{transform:translateY(10px) scale(.985)}
+.js [data-reveal].in{opacity:1;transform:none}
+
+/* CTA feedback: lift on hover, settle on press, clear focus. */
+.button{transition:background-color 220ms var(--ease),transform 220ms var(--ease),box-shadow 220ms var(--ease)}
+.button:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(16,46,58,.18)}
+.button:active{transform:translateY(0) scale(.985);box-shadow:none}
+.button.sent{background:var(--panel)}
+.service-list>div{transition:transform 320ms var(--ease)}
+.service-list>div:hover{transform:translateY(-4px)}
+.service-list>div:hover .fan{animation-duration:2.6s}
+.scene-hero svg{transition:transform 120ms linear}
+.mobile-call{transform:translateY(140%);transition:transform 380ms var(--ease),background-color 220ms var(--ease)}
+.mobile-call.show{transform:none}
+.mobile-call:active{transform:scale(.985)}
+#formStatus{transition:opacity 280ms var(--ease)}
+
+@media (max-width:820px){
+  .steps{grid-template-columns:1fr;gap:1.8rem}
+  .prepare{grid-template-columns:1fr}
+  .season{padding:2.2rem 1.5rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .js [data-reveal]{opacity:1;transform:none;transition:none}
+  .site-header,.button,.service-list>div,.mobile-call,.scene-hero svg{transition:none}
+  .button:hover,.service-list>div:hover,.mobile-call{transform:none}
   .fan,.airflow path{animation:none}
 }

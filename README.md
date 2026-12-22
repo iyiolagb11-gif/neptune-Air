@@ -87,3 +87,15 @@ Colour tokens (cool palette, ratios calculated):
 Finish details: body 17px, measure capped near 62ch, three radii (2/6/10px), 44px+ tap targets, visible focus outlines, labels above fields, favicon and theme-color set, selection colour set, `prefers-reduced-motion` respected, single column at mobile widths with no horizontal scroll at 390px, sticky call button kept flat.
 
 Facts unchanged and verified only: Neptune Air Conditioning, Inc., NYC, `info@neptuneac.com`, `646.863.2132`, five boroughs, maintenance contracts/storage. Still no invented reviews, prices, licences or guarantees. Form remains a non-sending demo.
+
+## Page structure and motion
+
+Eight sections, each answering one question: the offer, the four services,
+how a job starts, maintenance before the hot week (the scale change),
+where Neptune works, what to note before calling, the request form, and a
+closing call. Motion uses one easing curve; reveals run 560ms and move at
+most 16px, direction matching where content sits. Buttons lift on hover and
+settle on press, the header compacts on scroll, the mobile call button
+slides in after the opening, and the hero drawing drifts a few pixels with
+scroll. Reduced-motion visitors get everything instantly, with no fan or
+airflow movement. A companion brand concept PDF sits beside this folder.
