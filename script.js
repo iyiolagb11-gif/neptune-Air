@@ -19,3 +19,20 @@ document.getElementById('quoteForm').addEventListener('submit', function (event)
   status.textContent = 'Thanks, ' + name + '. This sample form sends nothing yet — on the live site your request would go straight to Neptune. To reach them now, call 646.863.2132.';
   form.reset();
 });
+
+// Scroll reveal: sections and drawings ease in once, section to section.
+// No JavaScript or no IntersectionObserver means everything stays visible.
+(function () {
+  var items = document.querySelectorAll('[data-reveal]');
+  if (!('IntersectionObserver' in window) || !items.length) return;
+  document.documentElement.classList.add('js');
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  items.forEach(function (item) { observer.observe(item); });
+})();
