@@ -63,7 +63,7 @@ After that, every `git push` from here (or from GB's PC after `git pull`) update
 - US cold email: include honest subject, who you are, and an opt-out line (CAN-SPAM). GB approves exact email text before sending.
 - If they bite: wire the form to email/Formspree/booking, add real photos, hours, service details and any licences/reviews they provide.
 
-## Design notes (Unvibe redesign, 2026-12-22)
+## Design notes (redesign, 2026-12-22)
 
 Quality line: a working trades site a New Yorker can scan in ten seconds and act on with one thumb, that reads like a real firm wrote it.
 

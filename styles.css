@@ -1,4 +1,4 @@
-/* Neptune Air Conditioning sample — Unvibe redesign.
+/* Neptune Air Conditioning sample — redesign.
    Quality line: a working trades site a New Yorker can scan in ten seconds
    and act on with one thumb, that reads like a real firm wrote it.
    Fonts: Palatino/Book Antiqua/Georgia for headings (old-style serif, like
@@ -142,7 +142,7 @@ footer strong{color:var(--ink)}
   .button:active{transform:none}
 }
 
-/* Motion and illustration, added at GB's request within Unvibe rule 9:
+/* Motion and illustration, added at GB's request subtle, reduced-motion safe:
    transitions 150-400ms, movement <=16px, opacity/transform only.
    The two exceptions are the slow fan and airflow inside the drawings,
    which show what the machines do; both stop under reduced motion. */
